@@ -772,3 +772,174 @@ body.dashboard-page {
         padding: 12px;
     }
 }
+
+/* CATEGORY SELECTION */
+
+.category-selection {
+    margin: 20px auto 30px;
+    text-align: center;
+}
+
+.category-selection label {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.category-selection select {
+    width: 260px;
+    max-width: 90%;
+    padding: 13px 16px;
+    border: 2px solid #1F959E;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #1E373A;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+}
+
+.category-selection select:focus {
+    border-color: #0B3538;
+    box-shadow: 0 0 0 3px rgba(31, 149, 158, 0.25);
+}
+
+/* =====================================
+   PICOLA - PLAY GAME DASHBOARD
+===================================== */
+
+.play-game-section {
+    min-height: 380px;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: dashboardAppear 0.8s ease;
+}
+
+/* GAME ICON */
+
+.play-game-icon {
+    width: 105px;
+    height: 105px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffffff, #fff0bd);
+    border: 4px solid white;
+    font-size: 58px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    animation: iconBounce 3s ease-in-out infinite;
+    margin-bottom: 18px;
+}
+
+/* WELCOME HEADING */
+
+.play-game-section h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(28px, 5vw, 43px);
+    margin-bottom: 12px;
+    background: linear-gradient(
+        90deg,
+        #ff75a0,
+        #ffbd59,
+        #f9ed69,
+        #83e85a,
+        #64d8ff,
+        #bd8cff
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(2px 3px 3px rgba(0,0,0,0.25));
+}
+
+/* DESCRIPTION */
+
+.play-game-section p {
+    max-width: 600px;
+    margin-bottom: 25px;
+    color: white;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1.7;
+    text-shadow: 1px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* PLAY GAME BUTTON */
+
+.play-game-btn {
+    min-width: 230px;
+    padding: 17px 35px;
+    border: 3px solid white;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        #ffea70,
+        #ffab57,
+        #ff7c88
+    );
+    color: #57351b;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow:
+        0 7px 0 #c66b42,
+        0 12px 25px rgba(0,0,0,0.2);
+    transition: 0.3s ease;
+}
+
+.play-game-btn:hover {
+    transform: translateY(-7px) scale(1.05);
+    box-shadow:
+        0 12px 0 #c66b42,
+        0 18px 30px rgba(0,0,0,0.25);
+}
+
+.play-game-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #c66b42;
+}
+
+/* DECORATIONS */
+
+.game-decoration {
+    margin-top: 25px;
+    font-size: 30px;
+    letter-spacing: 12px;
+    animation: iconBounce 4s ease-in-out infinite;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    .play-game-section {
+        min-height: 350px;
+        padding: 25px 10px;
+    }
+
+    .play-game-icon {
+        width: 85px;
+        height: 85px;
+        font-size: 45px;
+    }
+
+    .play-game-btn {
+        min-width: 200px;
+        font-size: 21px;
+    }
+
+    .game-decoration {
+        font-size: 23px;
+        letter-spacing: 5px;
+    }
+
+}
+

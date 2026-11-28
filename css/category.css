@@ -1,0 +1,509 @@
+
+/* =====================================
+   PICOLA - MAGICAL JUNGLE CATEGORY PAGE
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BACKGROUND */
+
+body.category-page {
+    min-height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    color: #3e2c2c;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(14, 75, 45, 0.12),
+            rgba(37, 115, 66, 0.20)
+        ),
+        url("../images/picola-background.png") center / cover fixed no-repeat;
+    padding: 10px 20px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* FLOATING DECORATIONS */
+
+body.category-page::before {
+    content: "🍌";
+    position: fixed;
+    top: 18%;
+    left: 5%;
+    font-size: 55px;
+    opacity: 0.65;
+    animation: categoryFloat 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+body.category-page::after {
+    content: "🍎";
+    position: fixed;
+    bottom: 12%;
+    right: 5%;
+    font-size: 55px;
+    opacity: 0.65;
+    animation: categoryFloat 6s ease-in-out infinite reverse;
+    pointer-events: none;
+}
+
+@keyframes categoryFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(12deg);
+    }
+}
+
+/* LOGO */
+
+.picola-brand {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.picola-brand img {
+    width: 170px;
+    max-width: 70vw;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.3));
+    animation: categoryLogoFloat 3s ease-in-out infinite;
+}
+
+@keyframes categoryLogoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* MAIN CONTAINER */
+
+.category-container {
+    width: min(1050px, 100%);
+    margin: 0 auto;
+    padding: 22px 30px;
+    border: 3px solid rgba(255,255,255,0.85);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.30);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.18),
+        inset 0 0 30px rgba(255,255,255,0.15);
+    position: relative;
+    z-index: 1;
+    animation: categoryAppear 0.8s ease;
+}
+
+@keyframes categoryAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADINGS */
+
+.category-heading {
+    display: table;
+    margin: 5px auto 10px;
+    padding: 9px 30px;
+    border-radius: 50px;
+    background: linear-gradient(
+        90deg,
+        #ff75a0,
+        #ffbd59,
+        #f9ed69,
+        #83e85a,
+        #64d8ff,
+        #bd8cff
+    );
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(25px, 4vw, 36px);
+    text-align: center;
+    text-shadow: 2px 3px 5px rgba(0,0,0,0.25);
+    box-shadow: 0 7px 20px rgba(0,0,0,0.18);
+}
+
+.category-subtitle {
+    text-align: center;
+    color: white;
+    font-size: 15px;
+    font-weight: 900;
+    text-shadow: 1px 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 20px;
+}
+
+/* CATEGORY CARDS */
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.category-card {
+    min-height: 115px;
+    padding: 15px 25px;
+    border: 3px solid white;
+    border-radius: 23px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow:
+        0 7px 0 rgba(0,0,0,0.12),
+        0 12px 25px rgba(0,0,0,0.16);
+    transition: 0.3s ease;
+    animation: categoryCardPop 0.7s ease both;
+}
+
+.category-card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.category-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes categoryCardPop {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.category-card::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.22);
+    top: -80px;
+    right: -30px;
+}
+
+.category-card:hover {
+    transform: translateY(-7px) scale(1.015);
+}
+
+.fruits-card {
+    background: linear-gradient(
+        110deg,
+        #ffb0a0,
+        #ff7e88,
+        #ff9fbd
+    );
+}
+
+.vegetables-card {
+    background: linear-gradient(
+        110deg,
+        #d6ff8b,
+        #83ed68,
+        #36d6a0
+    );
+}
+
+.animals-card {
+    background: linear-gradient(
+        110deg,
+        #ffe88a,
+        #ffbd59,
+        #ff9b62
+    );
+}
+
+/* CATEGORY ICON */
+
+.category-icon {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffffff, #fff4cc);
+    border: 3px solid rgba(255,255,255,0.9);
+    font-size: 42px;
+    box-shadow: 0 7px 15px rgba(0,0,0,0.15);
+    animation: categoryIconBounce 3s ease-in-out infinite;
+}
+
+@keyframes categoryIconBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* CATEGORY TEXT */
+
+.category-info {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.category-info h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 27px;
+    color: #3e3826;
+    margin-bottom: 5px;
+}
+
+.category-info p {
+    font-size: 14px;
+    font-weight: 800;
+    color: #493e2d;
+    line-height: 1.5;
+}
+
+/* SELECT INDICATOR */
+
+.category-check {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.85);
+    color: #25834b;
+    font-size: 23px;
+    font-weight: 900;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: 0.25s ease;
+}
+
+.category-card.selected {
+    outline: 5px solid white;
+    outline-offset: 3px;
+    transform: scale(1.015);
+}
+
+.category-card.selected .category-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* LEVEL SECTION */
+
+.level-section {
+    display: none;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 2px dashed rgba(255,255,255,0.8);
+    animation: categoryAppear 0.5s ease;
+}
+
+.level-section.show {
+    display: block;
+}
+
+.level-heading {
+    display: table;
+    margin: 0 auto 20px;
+    padding: 8px 25px;
+    border-radius: 40px;
+    background: linear-gradient(
+        90deg,
+        #ff75a0,
+        #ffbd59,
+        #83e85a,
+        #64d8ff,
+        #bd8cff
+    );
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 28px;
+    text-align: center;
+    text-shadow: 2px 3px 5px rgba(0,0,0,0.25);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* LEVEL CARDS */
+
+.level-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.level-card {
+    min-height: 160px;
+    padding: 18px 12px;
+    border: 3px solid white;
+    border-radius: 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 7px 0 rgba(0,0,0,0.12),
+                0 12px 20px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+.level-card:hover {
+    transform: translateY(-8px) scale(1.04);
+}
+
+.easy-card {
+    background: linear-gradient(145deg, #d6ff8b, #83ed68, #36d6a0);
+}
+
+.medium-card {
+    background: linear-gradient(145deg, #fff18a, #ffbd59, #ff8c69);
+}
+
+.hard-card {
+    background: linear-gradient(145deg, #ffb0cf, #ff7eaa, #c78bff);
+}
+
+.level-icon {
+    font-size: 38px;
+    margin-bottom: 7px;
+}
+
+.level-card h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 23px;
+    color: #3e3826;
+}
+
+.level-card p {
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #493e2d;
+}
+
+/* SELECTED LEVEL */
+
+.level-card.selected {
+    outline: 5px solid white;
+    outline-offset: 3px;
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+    display: block;
+    margin: 18px auto 0;
+    padding: 11px 25px;
+    border: 2px solid white;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffe56e, #ffab5c);
+    color: #533a1f;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #c87a37;
+    transition: 0.2s;
+}
+
+.back-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    body.category-page {
+        padding: 12px;
+    }
+
+    .category-container {
+        padding: 20px 15px;
+    }
+
+    .category-card {
+        padding: 13px 15px;
+        gap: 15px;
+    }
+
+    .category-icon {
+        width: 65px;
+        height: 65px;
+        min-width: 65px;
+        font-size: 35px;
+    }
+
+    .category-info h2 {
+        font-size: 23px;
+    }
+
+    .level-container {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: auto;
+    }
+
+    .level-card {
+        min-height: 130px;
+    }
+}
+
+@media (max-width: 420px) {
+    .picola-brand img {
+        width: 175px;
+    }
+
+    .category-card {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .category-icon {
+        width: 55px;
+        height: 55px;
+        min-width: 55px;
+        font-size: 30px;
+    }
+
+    .category-info h2 {
+        font-size: 20px;
+    }
+
+    .category-info p {
+        font-size: 12px;
+    }
+
+    .category-heading {
+        font-size: 24px;
+        padding: 8px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

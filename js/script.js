@@ -3,7 +3,10 @@
 // BANANA CHALLENGE - MAIN GAME
 // ======================================
 
-// Player authentication
+// ======================================
+// PLAYER AUTHENTICATION
+// ======================================
+
 async function checkLogin() {
     try {
         const response = await fetch("/api/auth/me");
@@ -15,7 +18,7 @@ async function checkLogin() {
         }
 
         document.getElementById("username").textContent =
-    data.user?.username || "Player";
+            data.user?.username || "Player";
 
     } catch (error) {
         console.error("Login check error:", error);
@@ -24,7 +27,10 @@ async function checkLogin() {
 }
 
 
-// Logout
+// ======================================
+// LOGOUT
+// ======================================
+
 document.getElementById("logout-btn").addEventListener("click", async () => {
     try {
         await fetch("/api/auth/logout", {
@@ -43,27 +49,11 @@ document.getElementById("logout-btn").addEventListener("click", async () => {
 // GAME DATA
 // ======================================
 
-const questions = {
-    Easy: [
-        { word: "CAT", missing: [1] },
-        { word: "BOOK", missing: [2] },
-        { word: "FISH", missing: [1] }
-    ],
-
-    Medium: [
-        { word: "APPLE", missing: [1, 3] },
-        { word: "ORANGE", missing: [2, 4] },
-        { word: "BANANA", missing: [1, 4] }
-    ],
-
-    Hard: [
-        { word: "ELEPHANT", missing: [1, 4, 6] },
-        { word: "COMPUTER", missing: [2, 4, 6] },
-        { word: "NOTEBOOK", missing: [1, 3, 6] }
-    ]
-};
-
 const levels = ["Easy", "Medium", "Hard"];
+
+const categories = ["Fruits", "Vegetables", "Animals"];
+
+let currentCategory = "";
 
 
 // ======================================
@@ -114,7 +104,6 @@ const resultSection = document.getElementById("result-section");
 // UPDATE DISPLAY
 // ======================================
 
-
 function updateDisplay() {
     scoreElement.textContent = score;
     livesElement.textContent = lives;
@@ -123,53 +112,91 @@ function updateDisplay() {
     levelElement.textContent = levels[currentLevel] + " Level";
     stageElement.textContent = `Stage ${currentStage + 1} of 3`;
 }
-
-
 // ======================================
 // START GAME
+// ======================================
 
 async function startGame(resume = false) {
     try {
-        // Only start a new backend game when this is NOT a retry
 
-    if (!resume) {
-        const selectedLevel =
-            sessionStorage.getItem("selectedLevel") || "Easy";
+        if (!resume) {
 
-        currentLevel = levels.indexOf(selectedLevel);
+            const selectedLevel =
+                sessionStorage.getItem("selectedLevel") || "Easy";
 
-        if (currentLevel === -1) currentLevel = 0;
+            currentCategory =
+                sessionStorage.getItem("selectedCategory");
 
-        const response = await fetch("/api/game/start", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                level: levels[currentLevel]
-            })
-        });
+            if (!categories.includes(currentCategory)) {
+                throw new Error("Please select a category first.");
+            }
 
-        const data = await response.json();
+            currentLevel = levels.indexOf(selectedLevel);
 
-        if (!response.ok || !data.success) {
-            throw new Error(data.message || "Could not start game.");
-        }
+            if (currentLevel === -1) {
+                currentLevel = 0;
+            }
 
-        score = 0;
-        completedQuestions = 0;
-        currentStage = 0;
-        lives = 3;
-    }
- else {
-            // Restore the same game after clicking Try Again
+            const response = await fetch("/api/game/start", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    level: levels[currentLevel],
+                    category: currentCategory
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Could not start game.");
+            }
+
+            // Get the first question from backend
+            currentQuestion = data.question;
+
+            score = 0;
+            completedQuestions = 0;
+            currentStage = 0;
+            lives = 3;
+
+            // Save question for retry
+            sessionStorage.setItem(
+                "retryQuestion",
+                JSON.stringify(currentQuestion)
+            );
+
+        } else {
+
+            // Restore game after clicking Try Again
+
             score = Number(sessionStorage.getItem("retryScore") || 0);
             lives = Number(sessionStorage.getItem("retryLives") || 3);
-            currentLevel = Number(sessionStorage.getItem("retryLevel") || 0);
-            currentStage = Number(sessionStorage.getItem("retryStage") || 0);
+
+            currentLevel = Number(
+                sessionStorage.getItem("retryLevel") || 0
+            );
+
+            currentStage = Number(
+                sessionStorage.getItem("retryStage") || 0
+            );
+
             completedQuestions = Number(
                 sessionStorage.getItem("retryCompletedQuestions") || 0
             );
+
+            currentCategory =
+                sessionStorage.getItem("selectedCategory");
+
+            currentQuestion = JSON.parse(
+                sessionStorage.getItem("retryQuestion") || "null"
+            );
+
+            if (!currentQuestion) {
+                throw new Error("Could not restore the game question.");
+            }
 
             sessionStorage.setItem(
                 "selectedLevel",
@@ -195,17 +222,14 @@ async function startGame(resume = false) {
 // START STAGE
 // ======================================
 
-
 function startStage() {
+
     clearInterval(timer);
 
     timeLeft = 30;
 
     hintUsed = false;
     selectedLetters = [];
-
-    currentQuestion =
-        questions[levels[currentLevel]][currentStage];
 
     gameRunning = true;
 
@@ -217,28 +241,39 @@ function startStage() {
 
     messageElement.textContent = "Find the missing letters!";
 }
-
-
-
 // ======================================
 // DISPLAY QUESTION
 // ======================================
 
 function displayQuestion() {
-    const word = currentQuestion.word;
-    const missing = currentQuestion.missing;
+
+    const maskedWord = currentQuestion.maskedWord;
+
+    // Find positions of missing letters
+    currentQuestion.missing = [];
+
+    for (let i = 0; i < maskedWord.length; i++) {
+        if (maskedWord[i] === "_") {
+            currentQuestion.missing.push(i);
+        }
+    }
 
     puzzleElement.innerHTML = "";
 
-    for (let i = 0; i < word.length; i++) {
+    for (let i = 0; i < maskedWord.length; i++) {
+
         const letter = document.createElement("span");
 
-        if (missing.includes(i)) {
+        if (maskedWord[i] === "_") {
+
             letter.textContent = "_";
             letter.classList.add("missing-letter");
             letter.dataset.missingIndex = i;
+
         } else {
-            letter.textContent = word[i];
+
+            letter.textContent = maskedWord[i];
+
         }
 
         puzzleElement.appendChild(letter);
@@ -249,23 +284,9 @@ function displayQuestion() {
 
     optionsElement.innerHTML = "";
 
-    const correctLetters = missing.map(index => word[index]);
-    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    // Use options received from backend
+    currentQuestion.options.forEach(letter => {
 
-    let options = [...correctLetters];
-
-    while (options.length < 8) {
-        const randomLetter =
-            alphabet[Math.floor(Math.random() * alphabet.length)];
-
-        if (!options.includes(randomLetter)) {
-            options.push(randomLetter);
-        }
-    }
-
-    options.sort(() => Math.random() - 0.5);
-
-    options.forEach(letter => {
         const button = document.createElement("button");
 
         button.textContent = letter;
@@ -276,6 +297,7 @@ function displayQuestion() {
         });
 
         optionsElement.appendChild(button);
+
     });
 
     submitButton.disabled = true;
@@ -287,6 +309,41 @@ function displayQuestion() {
 // SELECT LETTER
 // ======================================
 
+function selectLetter(letter, button) {
+
+    if (!gameRunning) return;
+
+    const requiredLetters = currentQuestion.missing.length;
+
+    if (selectedLetters.length >= requiredLetters) return;
+
+    const missingIndex =
+        currentQuestion.missing[selectedLetters.length];
+
+    selectedLetters.push(letter);
+
+    button.disabled = true;
+
+    const emptySlot = puzzleElement.querySelector(
+        `[data-missing-index="${missingIndex}"]`
+    );
+
+    if (emptySlot) {
+        emptySlot.textContent = letter;
+        emptySlot.classList.add("filled");
+    }
+
+    selectedElement.textContent =
+        "Selected: " + selectedLetters.join(" ");
+
+    if (selectedLetters.length === requiredLetters) {
+        submitButton.disabled = false;
+    }
+}
+
+// ======================================
+// SELECT LETTER
+// ======================================
 
 function selectLetter(letter, button) {
     if (!gameRunning) return;
@@ -302,7 +359,6 @@ function selectLetter(letter, button) {
 
     button.disabled = true;
 
-    // Fill the exact missing position in the word
     const emptySlot = puzzleElement.querySelector(
         `[data-missing-index="${missingIndex}"]`
     );
@@ -321,9 +377,11 @@ function selectLetter(letter, button) {
 }
 
 
+// ======================================
+// CHECK ANSWER
+// ======================================
 
 async function checkAnswer() {
-
     if (!gameRunning) return;
 
     const answer = selectedLetters.join("");
@@ -350,7 +408,6 @@ async function checkAnswer() {
         }
 
         if (data.correct) {
-
             clearInterval(timer);
             gameRunning = false;
 
@@ -367,7 +424,9 @@ async function checkAnswer() {
                     ? "Correct Answer!"
                     : "🎉 Correct Answer! +10 Points";
 
-            setTimeout(nextStage, 1200);
+            setTimeout(() => {
+              nextStage(data.question);
+            }, 1200);
 
         } else {
             loseLife("❌ Wrong answer!");
@@ -382,23 +441,33 @@ async function checkAnswer() {
 }
 
 
-
 // ======================================
-// TIMER and LOSE LIVES
+// TIMER AND LOSE LIVES
 // ======================================
-
 
 function saveRetryState() {
     sessionStorage.setItem("retryScore", score);
     sessionStorage.setItem("retryLives", lives);
     sessionStorage.setItem("retryLevel", currentLevel);
     sessionStorage.setItem("retryStage", currentStage);
+
     sessionStorage.setItem(
         "retryCompletedQuestions",
         completedQuestions
     );
+
     sessionStorage.setItem("selectedLevel", levels[currentLevel]);
+    sessionStorage.setItem(
+    "retryQuestion",
+    JSON.stringify(currentQuestion)
+);
+
+sessionStorage.setItem(
+    "selectedCategory",
+    currentCategory
+);
 }
+
 
 function startTimer() {
     clearInterval(timer);
@@ -420,6 +489,7 @@ function startTimer() {
 
     }, 1000);
 }
+
 
 function loseLife(reason) {
     if (!gameRunning) return;
@@ -447,53 +517,51 @@ function loseLife(reason) {
 // NEXT STAGE
 // ======================================
 
-
-
-function nextStage() {
-
+function nextStage(nextQuestion) {
     clearInterval(timer);
     gameRunning = false;
 
     if (currentStage < 2) {
-
         currentStage++;
-        startStage();
+
+currentQuestion = nextQuestion;
+
+sessionStorage.setItem(
+    "retryQuestion",
+    JSON.stringify(currentQuestion)
+);
+
+startStage();
 
     } else {
 
         // Current level completed
-        const completedLevel = levels[currentLevel];
 
-        // Find next level
+        const completedLevel = levels[currentLevel];
         const nextLevelIndex = currentLevel + 1;
 
         sessionStorage.setItem("completedLevel", completedLevel);
 
         if (nextLevelIndex < levels.length) {
-
             sessionStorage.setItem(
                 "nextLevel",
                 levels[nextLevelIndex]
             );
 
         } else {
-
             sessionStorage.setItem("nextLevel", "Finished");
-
         }
 
-        // Go to separate completion page
         window.location.href = "/level-complete.html";
     }
 }
 
 
-
 // ======================================
 // SHOW RESULT
 // ======================================
-function showResult(title, message, type) {
 
+function showResult(title, message, type) {
     resultSection.hidden = false;
 
     document.getElementById("result-title").textContent = title;
@@ -515,6 +583,7 @@ function showResult(title, message, type) {
     hintButton.disabled = true;
 }
 
+
 // ======================================
 // RETRY STAGE
 // ======================================
@@ -522,6 +591,7 @@ function showResult(title, message, type) {
 document.getElementById("retry-btn").addEventListener("click", () => {
     startStage();
 });
+
 
 // ======================================
 // BACK TO DASHBOARD
@@ -536,12 +606,7 @@ document.getElementById("dashboard-btn").addEventListener("click", () => {
 // BANANA API HINT
 // ======================================
 
-// ======================================
-// BANANA API HINT
-// ======================================
-
 async function getHint() {
-
     if (!gameRunning || hintUsed) return;
 
     hintButton.disabled = true;
@@ -555,6 +620,7 @@ async function getHint() {
         }
 
         // Pause main game timer
+
         clearInterval(timer);
 
         puzzleElement.innerHTML = "";
@@ -578,7 +644,6 @@ async function getHint() {
         answerButton.type = "button";
         answerButton.textContent = "Check Answer";
 
-        // Feedback message directly below the input
         const feedback = document.createElement("p");
         feedback.id = "hint-feedback";
         feedback.style.marginTop = "12px";
@@ -590,7 +655,6 @@ async function getHint() {
         selectedElement.appendChild(feedback);
 
         answerButton.addEventListener("click", async () => {
-
             if (answerInput.value.trim() === "") {
                 feedback.textContent = "Please enter your answer.";
                 return;
@@ -612,37 +676,27 @@ async function getHint() {
 
                 const answerData = await answerResponse.json();
 
-                if (!answerResponse.ok) {
-                    throw new Error(
-                        answerData.message || "Unable to check answer."
-                    );
-                }
-
                 if (answerData.correct === true) {
+    hintUsed = true;
 
-                    hintUsed = true;
+    feedback.textContent = "🎉 Hint Unlocked!";
 
-                    feedback.textContent = "🎉 Hint Unlocked!";
-
-                    const word = currentQuestion.word;
-                    const hintLetters = currentQuestion.missing
-                        .map(index => word[index])
-                        .join(", ");
+    const hintLetters = answerData.missingLetters.join(", ");
 
                     // Restore original game question
+
                     displayQuestion();
 
-                    // Display unlocked hint
                     selectedElement.innerHTML =
                         "<p>💡 Hint: " + hintLetters + "</p>";
 
                     hintButton.disabled = true;
 
                     // Resume main game timer
+
                     startTimer();
 
                 } else {
-
                     feedback.textContent =
                         answerData.message ||
                         "❌ Incorrect answer. Try again!";
@@ -653,7 +707,6 @@ async function getHint() {
                 }
 
             } catch (error) {
-
                 console.error("Hint answer error:", error);
 
                 feedback.textContent =
@@ -666,7 +719,6 @@ async function getHint() {
         answerInput.focus();
 
     } catch (error) {
-
         console.error("Hint loading error:", error);
 
         messageElement.textContent =
@@ -688,14 +740,20 @@ async function getHint() {
 startButton.addEventListener("click", () => {
     startGame(false);
 });
+
 submitButton.addEventListener("click", checkAnswer);
+
 hintButton.addEventListener("click", getHint);
 
 document.getElementById("leaderboard-btn").addEventListener("click", () => {
     window.location.href = "/leaderboard.html";
 });
 
-// Initialize
+
+// ======================================
+// INITIALIZE GAME
+// ======================================
+
 updateDisplay();
 
 submitButton.disabled = true;
@@ -703,7 +761,9 @@ hintButton.disabled = true;
 
 checkLogin();
 
+
 // Resume after Try Again OR start the next level
+
 if (sessionStorage.getItem("autoResumeGame") === "true") {
     sessionStorage.removeItem("autoResumeGame");
     startGame(true);

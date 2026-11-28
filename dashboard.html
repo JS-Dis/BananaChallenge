@@ -1,15 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Dashboard | Picola</title>
+
     <link rel="stylesheet" href="/css/common.css">
-<link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 
 <body class="dashboard-page">
 
+    <!-- PICOLA LOGO -->
     <div class="picola-brand">
         <img src="/images/picola-logo.png" alt="Picola Logo">
     </div>
@@ -18,64 +23,71 @@
 
         <!-- TOP BAR -->
         <div class="dashboard-top">
+
             <div>
                 <h2 id="welcome-message">Welcome! 🧸</h2>
-                <p>Select a difficulty level to start playing.</p>
+                <p>Ready for a magical word adventure?</p>
             </div>
 
-            <button id="menu-btn" class="menu-btn">☰ Menu</button>
+            <button id="menu-btn" class="menu-btn">
+                ☰ Menu
+            </button>
+
         </div>
 
         <!-- MENU DROPDOWN -->
         <div id="menu-dropdown" class="menu-dropdown" style="display:none;">
-            <button onclick="showSection('account')">👤 Account</button>
-            <button onclick="showSection('sound')">🔊 Sound</button>
-            <button id="signout-btn">🚪 Sign Out</button>
+
+            <button onclick="showSection('account')">
+                👤 Account
+            </button>
+
+            <button onclick="showSection('sound')">
+                🔊 Sound
+            </button>
+
+            <button id="signout-btn">
+                🚪 Sign Out
+            </button>
+
         </div>
 
         <!-- MAIN DASHBOARD -->
         <section id="dashboard-menu">
 
-            <h2 class="level-heading">Choose Your Level</h2>
+            <div class="play-game-section">
 
-            <div class="level-container">
-
-                <div class="level-card easy-card">
-                    <div class="level-icon">🌱</div>
-                    <h2>Easy</h2>
-                    <p>Start your challenge with simple missing letters.</p>
-                    <span class="level-tag">Beginner</span>
-                    <button onclick="selectLevel('Easy', this)">Play Easy</button>
+                <div class="play-game-icon">
+                    🎮
                 </div>
 
-                <div class="level-card medium-card">
-                    <div class="level-icon">🔥</div>
-                    <h2>Medium</h2>
-                    <p>Find more missing letters and challenge yourself.</p>
-                    <span class="level-tag">Intermediate</span>
-                    <button onclick="selectLevel('Medium', this)">Play Medium</button>
-                </div>
+                <h1>WELCOME TO PICOLA!</h1>
 
-                <div class="level-card hard-card">
-                    <div class="level-icon">🏆</div>
-                    <h2>Hard</h2>
-                    <p>Take on difficult words and test your skills.</p>
-                    <span class="level-tag">Advanced</span>
-                    <button onclick="selectLevel('Hard', this)">Play Hard</button>
+                <p>
+                    Explore exciting categories, discover hidden letters
+                    and challenge yourself with amazing word puzzles!
+                </p>
+
+                <button id="play-game-btn" class="play-game-btn">
+                    🚀 PLAY GAME
+                </button>
+
+                <div class="game-decoration">
+                    🍎 🥕 🦁 🍌 ⭐
                 </div>
 
             </div>
 
-            <p id="level-message"></p>
-
         </section>
 
         <!-- ACCOUNT SECTION -->
-        <section id="account-section" class="menu-section" style="display:none;">
+        <section id="account-section" class="menu-section"
+                 style="display:none;">
 
             <h2>👤 My Account</h2>
 
             <div class="account-card">
+
                 <div class="account-icon">👤</div>
 
                 <p>Username</p>
@@ -83,6 +95,7 @@
 
                 <p>Current Score</p>
                 <h3 id="account-score">0</h3>
+
             </div>
 
             <button class="back-btn" onclick="showSection('menu')">
@@ -92,16 +105,19 @@
         </section>
 
         <!-- SOUND SECTION -->
-        <section id="sound-section" class="menu-section" style="display:none;">
+        <section id="sound-section" class="menu-section"
+                 style="display:none;">
 
             <h2>🔊 Sound Settings</h2>
 
             <div class="sound-card">
+
                 <p>Game Sound</p>
 
                 <button id="sound-toggle">
                     🔊 Sound ON
                 </button>
+
             </div>
 
             <button class="back-btn" onclick="showSection('menu')">
@@ -130,6 +146,7 @@
         async function loadUser() {
 
             try {
+
                 const response = await fetch("/api/auth/me");
 
                 if (!response.ok) {
@@ -157,12 +174,16 @@
                     currentScore;
 
             } catch (error) {
+
                 console.error("User loading error:", error);
                 window.location.href = "/login.html";
+
             }
+
         }
 
         loadUser();
+
 
         // MENU BUTTON
         menuButton.addEventListener("click", () => {
@@ -173,6 +194,7 @@
                     : "none";
 
         });
+
 
         // SHOW MENU SECTIONS
         function showSection(section) {
@@ -194,7 +216,21 @@
             if (section === "sound") {
                 document.getElementById("sound-section").style.display = "block";
             }
+
         }
+
+
+        // PLAY GAME BUTTON
+        document.getElementById("play-game-btn")
+            .addEventListener("click", () => {
+
+                sessionStorage.removeItem("selectedCategory");
+                sessionStorage.removeItem("selectedLevel");
+
+                window.location.href = "/category.html";
+
+            });
+
 
         // SOUND BUTTON
         function updateSoundButton() {
@@ -206,6 +242,7 @@
         }
 
         updateSoundButton();
+
 
         soundButton.addEventListener("click", () => {
 
@@ -223,6 +260,7 @@
             }
 
         });
+
 
         // GAME SOUND EFFECT
         function playSound(level) {
@@ -258,6 +296,7 @@
 
                 gain.gain.setValueAtTime(0.001, startTime);
                 gain.gain.linearRampToValueAtTime(0.15, startTime + 0.03);
+
                 gain.gain.exponentialRampToValueAtTime(
                     0.001,
                     startTime + 0.18
@@ -269,51 +308,39 @@
             });
 
             setTimeout(() => audioContext.close(), 1000);
-        }
-
-        // SELECT LEVEL
-        function selectLevel(level, button) {
-
-            playSound(level);
-
-            document.querySelectorAll(".level-card").forEach(card => {
-                card.classList.remove("selected");
-            });
-
-            button.closest(".level-card").classList.add("selected");
-
-            document.getElementById("level-message").textContent =
-                level + " level selected! 🍌";
-
-            sessionStorage.setItem("selectedLevel", level);
-
-            setTimeout(() => {
-                window.location.href = "/index.html";
-            }, soundEnabled ? 600 : 200);
 
         }
+
 
         // SIGN OUT
-        document.getElementById("signout-btn").addEventListener("click", async () => {
+        document.getElementById("signout-btn")
+            .addEventListener("click", async () => {
 
-            try {
-                const response = await fetch("/api/auth/logout", {
-                    method: "POST"
-                });
+                try {
 
-                if (response.ok) {
-                    sessionStorage.clear();
-                    window.location.href = "/login.html";
-                } else {
-                    alert("Sign out failed. Please try again.");
+                    const response = await fetch("/api/auth/logout", {
+                        method: "POST"
+                    });
+
+                    if (response.ok) {
+
+                        sessionStorage.clear();
+                        window.location.href = "/login.html";
+
+                    } else {
+
+                        alert("Sign out failed. Please try again.");
+
+                    }
+
+                } catch (error) {
+
+                    console.error("Logout error:", error);
+                    alert("Unable to sign out. Please try again.");
+
                 }
 
-            } catch (error) {
-                console.error("Logout error:", error);
-                alert("Unable to sign out. Please try again.");
-            }
-
-        });
+            });
 
     </script>
 
