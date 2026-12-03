@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PICOLA - Choose Category</title>
+
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/category.css">
+</head>
+
+<body class="category-page">
+
+    <!-- PICOLA LOGO -->
+    <div class="picola-brand">
+        <img src="/images/picola-logo.png" alt="Picola Logo">
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="category-container">
+
+        <!-- CATEGORY SELECTION -->
+        <section id="category-section">
+
+            <h1 class="category-heading">
+                Choose Your Category!
+            </h1>
+
+            <p class="category-subtitle">
+                Pick your favourite category to start the adventure!
+            </p>
+
+            <div class="category-list">
+
+                <!-- FRUITS -->
+                <div class="category-card fruits-card"
+                     data-category="Fruits"
+                     role="button"
+                     tabindex="0">
+
+                    <div class="category-icon">🍎</div>
+
+                    <div class="category-info">
+                        <h2>Fruits</h2>
+                        <p>Discover delicious fruits and complete the word challenges!</p>
+                    </div>
+
+                    <div class="category-check">✓</div>
+
+                </div>
+
+                <!-- VEGETABLES -->
+                <div class="category-card vegetables-card"
+                     data-category="Vegetables"
+                     role="button"
+                     tabindex="0">
+
+                    <div class="category-icon">🥕</div>
+
+                    <div class="category-info">
+                        <h2>Vegetables</h2>
+                        <p>Explore colourful vegetables and test your word skills!</p>
+                    </div>
+
+                    <div class="category-check">✓</div>
+
+                </div>
+
+                <!-- ANIMALS -->
+                <div class="category-card animals-card"
+                     data-category="Animals"
+                     role="button"
+                     tabindex="0">
+
+                    <div class="category-icon">🦁</div>
+
+                    <div class="category-info">
+                        <h2>Animals</h2>
+                        <p>Meet amazing animals and solve exciting word puzzles!</p>
+                    </div>
+
+                    <div class="category-check">✓</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LEVEL SELECTION -->
+        <section class="level-section" id="level-section">
+
+            <h2 class="level-heading">
+                Choose Your Level!
+            </h2>
+
+            <div class="level-container">
+
+                <!-- EASY -->
+                <div class="level-card easy-card" data-level="Easy"
+                     role="button" tabindex="0">
+
+                    <div class="level-icon">🌱</div>
+
+                    <h3>Easy</h3>
+
+                    <p>Find 1 missing letter</p>
+
+                </div>
+
+                <!-- MEDIUM -->
+                <div class="level-card medium-card" data-level="Medium"
+                     role="button" tabindex="0">
+
+                    <div class="level-icon">⭐</div>
+
+                    <h3>Medium</h3>
+
+                    <p>Find 2 missing letters</p>
+
+                </div>
+
+                <!-- HARD -->
+                <div class="level-card hard-card" data-level="Hard"
+                     role="button" tabindex="0">
+
+                    <div class="level-icon">🔥</div>
+
+                    <h3>Hard</h3>
+
+                    <p>Find 3 missing letters</p>
+
+                </div>
+
+            </div>
+
+            <button type="button" class="back-btn" id="back-btn">
+                ← Change Category
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- CATEGORY AND LEVEL SELECTION -->
+    <script>
+
+        let selectedCategory = "";
+
+        const categoryCards =
+            document.querySelectorAll(".category-card");
+
+        const levelCards =
+            document.querySelectorAll(".level-card");
+
+        const levelSection =
+            document.getElementById("level-section");
+
+        const backButton =
+            document.getElementById("back-btn");
+
+
+        // CATEGORY SELECTION
+
+        function selectCategory(card) {
+
+            selectedCategory = card.dataset.category;
+
+            categoryCards.forEach(category => {
+                category.classList.remove("selected");
+            });
+
+            card.classList.add("selected");
+
+            // Save selected category
+            sessionStorage.setItem(
+                "selectedCategory",
+                selectedCategory
+            );
+
+            // Show level selection
+            levelSection.classList.add("show");
+
+            // Clear previous level selection
+            levelCards.forEach(level => {
+                level.classList.remove("selected");
+            });
+
+            levelSection.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
+
+
+        categoryCards.forEach(card => {
+
+            card.addEventListener("click", () => {
+                selectCategory(card);
+            });
+
+            card.addEventListener("keydown", event => {
+
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    selectCategory(card);
+                }
+
+            });
+
+        });
+
+
+        // LEVEL SELECTION
+
+        function selectLevel(card) {
+
+            if (!selectedCategory) {
+                alert("Please select a category first!");
+                return;
+            }
+
+            const selectedLevel = card.dataset.level;
+
+            // Save selected category and level
+            sessionStorage.setItem(
+                "selectedCategory",
+                selectedCategory
+            );
+
+            sessionStorage.setItem(
+                "selectedLevel",
+                selectedLevel
+            );
+
+            // Open existing PICOLA game page
+            window.location.href = "/index.html";
+        }
+
+
+        levelCards.forEach(card => {
+
+            card.addEventListener("click", () => {
+                selectLevel(card);
+            });
+
+            card.addEventListener("keydown", event => {
+
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    selectLevel(card);
+                }
+
+            });
+
+        });
+
+
+        // CHANGE CATEGORY BUTTON
+
+        backButton.addEventListener("click", () => {
+
+            levelSection.classList.remove("show");
+
+            categoryCards.forEach(card => {
+                card.classList.remove("selected");
+            });
+
+            levelCards.forEach(card => {
+                card.classList.remove("selected");
+            });
+
+            selectedCategory = "";
+
+            sessionStorage.removeItem("selectedCategory");
+            sessionStorage.removeItem("selectedLevel");
+
+            document.getElementById("category-section")
+                .scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,771 @@
+
+/* =====================================
+   PICOLA - DASHBOARD STYLES
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+/* GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.dashboard-page {
+    position: relative;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+    font-family: 'Nunito', sans-serif;
+    color: #3e2c2c;
+    background:
+        linear-gradient(135deg, rgba(14, 75, 45, 0.12), rgba(37, 115, 66, 0.20)),
+        url("../images/picola-background.png") center / cover fixed no-repeat;
+}
+
+/* ANIMATIONS */
+
+@keyframes floatFruit {
+    0%, 100% { transform: translateY(0) rotate(-10deg); }
+    50% { transform: translateY(-25px) rotate(12deg); }
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes dashboardAppear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardPop {
+    from { opacity: 0; transform: translateY(35px) scale(.92); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes selectedPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05) rotate(1deg); }
+    100% { transform: scale(1); }
+}
+
+@keyframes iconSpin {
+    0% { transform: rotate(0) scale(1); }
+    50% { transform: rotate(15deg) scale(1.15); }
+    100% { transform: rotate(0) scale(1); }
+}
+
+/* FLOATING DECORATIONS */
+
+body.dashboard-page::before,
+body.dashboard-page::after {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    font-size: 55px;
+    opacity: .65;
+    animation: floatFruit 5s ease-in-out infinite;
+}
+
+body.dashboard-page::before {
+    content: "🍌";
+    top: 18%;
+    left: 5%;
+}
+
+body.dashboard-page::after {
+    content: "🍎";
+    right: 5%;
+    bottom: 12%;
+    animation-direction: reverse;
+}
+
+/* LOGO */
+
+.picola-brand {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    margin: 5px auto 15px;
+}
+
+.picola-brand img {
+    width: 220px;
+    max-width: 70vw;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,.3));
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+/* MAIN DASHBOARD CONTAINER */
+
+.dashboard-container {
+    position: relative;
+    z-index: 1;
+    width: min(1100px, 100%);
+    margin: 0 auto 30px;
+    padding: 30px;
+    border: 3px solid rgba(255,255,255,.85);
+    border-radius: 30px;
+    background: rgba(255,255,255,.30);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.18),
+        inset 0 0 30px rgba(255,255,255,.15);
+    animation: dashboardAppear .8s ease;
+}
+
+/* TOP BAR */
+
+.dashboard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 20px 25px;
+    border-bottom: 2px dashed rgba(255,255,255,.65);
+}
+
+.dashboard-top h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(25px, 4vw, 36px);
+    background: #a5f3fc;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(2px 3px 3px rgba(0,0,0,.3));
+}
+
+.dashboard-top p {
+    margin-top: 7px;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    text-shadow: 1px 2px 4px rgba(0,0,0,.5);
+}
+
+/* MENU BUTTON */
+
+.menu-btn {
+    padding: 13px 23px;
+    border: 3px solid white;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffea70, #ffab57, #ff7c88);
+    color: #57351b;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #c66b42;
+    transition: .25s ease;
+}
+
+.menu-btn:hover {
+    transform: translateY(-4px) rotate(-2deg);
+    box-shadow: 0 9px 0 #c66b42;
+}
+
+/* DROPDOWN MENU */
+
+.menu-dropdown {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 0;
+    animation: dashboardAppear .3s ease;
+}
+
+.menu-dropdown button {
+    padding: 11px 18px;
+    border: 1px solid white;
+    border-radius: 13px;
+    background: rgba(255,255,255,.85);
+    color: #24543b;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.menu-dropdown button:hover {
+    background: #d7ff9b;
+    transform: translateY(-3px);
+}
+
+/* LEVEL HEADING */
+
+.level-heading {
+    display: table;
+    margin: 30px auto;
+    padding: 10px 30px;
+    border-radius: 50px;
+    background: linear-gradient(
+        90deg,
+        #ff75a0,
+        #ffbd59,
+        #f9ed69,
+        #83e85a,
+        #64d8ff,
+        #bd8cff
+    );
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    text-align: center;
+    text-shadow: 2px 3px 5px rgba(0,0,0,.25);
+    box-shadow: 0 7px 20px rgba(0,0,0,.18);
+}
+
+/* LEVEL CARDS */
+
+.level-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.level-card {
+    position: relative;
+    min-height: 330px;
+    padding: 28px 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 3px solid rgba(255,255,255,.9);
+    border-radius: 27px;
+    text-align: center;
+    box-shadow:
+        0 9px 0 rgba(0,0,0,.12),
+        0 12px 25px rgba(0,0,0,.18);
+    transition: transform .3s ease, box-shadow .3s ease;
+    animation: cardPop .7s ease both;
+}
+
+.level-card:nth-child(2) { animation-delay: .15s; }
+.level-card:nth-child(3) { animation-delay: .3s; }
+
+.level-card::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -60px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.22);
+}
+
+.level-card:hover {
+    transform: translateY(-13px) scale(1.03);
+}
+
+.easy-card {
+    background: linear-gradient(145deg, #d6ff8b, #83ed68, #36d6a0);
+    border-color: #f4ffb5;
+}
+
+.medium-card {
+    background: linear-gradient(145deg, #fff18a, #ffbd59, #ff8c69);
+    border-color: #fff3b0;
+}
+
+.hard-card {
+    background: linear-gradient(145deg, #ffb0cf, #ff7eaa, #c78bff);
+    border-color: #ffe0f0;
+}
+
+.easy-card:hover { box-shadow: 0 0 25px rgba(125,255,110,.75); }
+.medium-card:hover { box-shadow: 0 0 25px rgba(255,190,65,.8); }
+.hard-card:hover { box-shadow: 0 0 25px rgba(255,115,180,.8); }
+
+/* LEVEL ICON */
+
+.level-icon {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 15px;
+    display: grid;
+    place-items: center;
+    border: 4px solid rgba(255,255,255,.9);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fff, #fff4cc);
+    font-size: 52px;
+    box-shadow: 0 8px 18px rgba(0,0,0,.15);
+    animation: iconBounce 3s ease-in-out infinite;
+}
+
+.level-icon:hover {
+    animation: iconSpin .7s ease;
+}
+
+/* LEVEL CARD TEXT */
+
+.level-card h2 {
+    margin-bottom: 10px;
+    color: #3e3826;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 32px;
+}
+
+.level-card p {
+    min-height: 48px;
+    color: #493e2d;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.level-tag {
+    margin: 12px 0 18px;
+    padding: 6px 17px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.65);
+    color: #3d452e;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* PLAY BUTTON */
+
+.level-card button {
+    width: 100%;
+    max-width: 190px;
+    padding: 13px 15px;
+    border: 3px solid white;
+    border-radius: 15px;
+    background: linear-gradient(135deg, white, #fff4c5);
+    color: #245c39;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(75,100,40,.25);
+    transition: .25s ease;
+}
+
+.easy-card button:hover {
+    background: linear-gradient(135deg, #168d53, #36c878);
+}
+
+.medium-card button:hover {
+    background: linear-gradient(135deg, #ed8b22, #ffbd45);
+}
+
+.hard-card button:hover {
+    background: linear-gradient(135deg, #d83d91, #a85be8);
+}
+
+.level-card button:hover {
+    color: white;
+    transform: translateY(-4px);
+}
+
+.level-card button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.level-card.selected {
+    outline: 5px solid white;
+    outline-offset: 5px;
+    animation: selectedPulse .8s ease;
+}
+
+/* LEVEL MESSAGE */
+
+#level-message {
+    min-height: 30px;
+    margin-top: 28px;
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,.5);
+}
+
+/* CATEGORY SELECTION */
+
+.category-selection {
+    margin: 20px auto 30px;
+    text-align: center;
+}
+
+.category-selection label {
+    display: block;
+    margin-bottom: 12px;
+    color: white;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.category-selection select {
+    width: 260px;
+    max-width: 90%;
+    padding: 13px 16px;
+    border: 2px solid #1F959E;
+    border-radius: 12px;
+    outline: none;
+    background: white;
+    color: #1E373A;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.category-selection select:focus {
+    border-color: #0B3538;
+    box-shadow: 0 0 0 3px rgba(31,149,158,.25);
+}
+
+/* PLAY GAME SECTION */
+
+.play-game-section {
+    min-height: 380px;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: dashboardAppear .8s ease;
+}
+
+.play-game-icon {
+    width: 105px;
+    height: 105px;
+    margin-bottom: 18px;
+    display: grid;
+    place-items: center;
+    border: 4px solid white;
+    border-radius: 50%;
+    background: linear-gradient(145deg, white, #fff0bd);
+    font-size: 58px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.18);
+    animation: iconBounce 3s ease-in-out infinite;
+}
+
+.play-game-section h1 {
+    margin-bottom: 12px;
+    background: linear-gradient(
+        90deg,
+        #ff75a0,
+        #ffbd59,
+        #f9ed69,
+        #83e85a,
+        #64d8ff,
+        #bd8cff
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(28px, 5vw, 43px);
+    filter: drop-shadow(2px 3px 3px rgba(0,0,0,.25));
+}
+
+.play-game-section p {
+    max-width: 600px;
+    margin-bottom: 25px;
+    color: white;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1.7;
+    text-shadow: 1px 2px 4px rgba(0,0,0,.5);
+}
+
+.play-game-btn {
+    min-width: 230px;
+    padding: 17px 35px;
+    border: 3px solid white;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffea70, #ffab57, #ff7c88);
+    color: #57351b;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 0 #c66b42, 0 12px 25px rgba(0,0,0,.2);
+    transition: .3s ease;
+}
+
+.play-game-btn:hover {
+    transform: translateY(-7px) scale(1.05);
+    box-shadow: 0 12px 0 #c66b42, 0 18px 30px rgba(0,0,0,.25);
+}
+
+.play-game-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #c66b42;
+}
+
+.game-decoration {
+    margin-top: 25px;
+    font-size: 30px;
+    letter-spacing: 12px;
+    animation: iconBounce 4s ease-in-out infinite;
+}
+
+/* ACCOUNT AND SOUND SECTIONS */
+
+.menu-section {
+    padding: 35px 15px;
+    text-align: center;
+    animation: dashboardAppear .4s ease;
+}
+
+.menu-section h2 {
+    margin-bottom: 25px;
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 32px;
+    text-shadow: 2px 3px 5px rgba(0,0,0,.4);
+}
+
+.account-card,
+.sound-card {
+    width: min(400px, 100%);
+    margin: 0 auto 25px;
+    padding: 30px;
+    border: 3px solid white;
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.95),
+        rgba(225,255,226,.88),
+        rgba(255,238,195,.92)
+    );
+    box-shadow: 0 12px 30px rgba(0,0,0,.16);
+}
+
+.account-icon {
+    margin-bottom: 15px;
+    font-size: 55px;
+}
+
+.account-card p,
+.sound-card p {
+    margin-top: 15px;
+    color: #55704c;
+    font-weight: 900;
+}
+
+.account-card h3 {
+    margin-top: 5px;
+    color: #285a36;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 25px;
+}
+
+/* SOUND TOGGLE */
+
+#sound-toggle {
+    margin-top: 18px;
+    padding: 13px 25px;
+    border: 2px solid white;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #75e6a1, #38c9b1);
+    color: #164e3a;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #269d77;
+    transition: .2s;
+}
+
+#sound-toggle:hover {
+    transform: scale(1.06);
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+    padding: 12px 25px;
+    border: 2px solid white;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffe56e, #ffab5c);
+    color: #533a1f;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #c87a37;
+    transition: .2s;
+}
+
+.back-btn:hover {
+    transform: translateY(-3px);
+    background: #ffe28b;
+}
+
+/* DESKTOP LAYOUT */
+
+@media (min-width: 751px) {
+    html,
+    body.dashboard-page {
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        overflow: hidden;
+    }
+
+    body.dashboard-page {
+        padding: 10px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .picola-brand {
+        flex-shrink: 0;
+        margin: 0 auto 8px;
+    }
+
+    .picola-brand img {
+        width: 170px;
+    }
+
+    .dashboard-container {
+        width: min(1100px, 100%);
+        margin: 0 auto;
+        padding: 18px 25px;
+    }
+
+    .dashboard-top {
+        padding: 10px 15px 15px;
+    }
+
+    .level-heading {
+        margin: 15px auto 20px;
+    }
+
+    .level-container {
+        gap: 20px;
+    }
+
+    .level-card {
+        min-height: 270px;
+        padding: 20px 15px;
+    }
+
+    .level-icon {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 10px;
+        font-size: 40px;
+    }
+
+    .level-card h2 {
+        font-size: 27px;
+    }
+
+    #level-message {
+        margin-top: 15px;
+    }
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 750px) {
+    html,
+    body.dashboard-page {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    body.dashboard-page {
+        padding: 12px;
+    }
+
+    .dashboard-container {
+        padding: 20px 15px;
+    }
+
+    .level-container {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: auto;
+    }
+
+    .level-card {
+        min-height: 300px;
+    }
+
+    .dashboard-top {
+        align-items: flex-start;
+    }
+
+    .menu-btn {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+    .play-game-section {
+        min-height: 350px;
+        padding: 25px 10px;
+    }
+
+    .play-game-icon {
+        width: 85px;
+        height: 85px;
+        font-size: 45px;
+    }
+
+    .play-game-btn {
+        min-width: 200px;
+        font-size: 21px;
+    }
+
+    .game-decoration {
+        font-size: 23px;
+        letter-spacing: 5px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+    .picola-brand img {
+        width: 175px;
+    }
+
+    .dashboard-top {
+        flex-direction: column;
+    }
+
+    .menu-dropdown {
+        justify-content: center;
+    }
+
+    .dashboard-top h2 {
+        font-size: 27px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
