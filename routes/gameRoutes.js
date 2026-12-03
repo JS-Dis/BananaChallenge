@@ -6,10 +6,7 @@ const User = require("../models/user");
 const requireLogin = require("../middleware/authMiddleware");
 const { getCategoryWords } = require("../services/wordApi");
 
-// ======================================
 // GAME SETTINGS
-// ======================================
-
 const allowedLevels = ["Easy", "Medium", "Hard"];
 
 const allowedCategories = [
@@ -24,18 +21,12 @@ const missingLetterCount = {
     Hard: 3
 };
 
-// ======================================
 // HELPER - RANDOM ITEM
-// ======================================
-
 function randomItem(array) {
     return array[Math.floor(Math.random() * array.length)];
 }
 
-// ======================================
 // HELPER - GENERATE RANDOM QUESTION
-// ======================================
-
 async function generateQuestion(category, level, usedWords = []) {
 
 const words = await getCategoryWords(category);
@@ -98,10 +89,7 @@ const words = await getCategoryWords(category);
     };
 }
 
-// ======================================
 // HELPER - PUBLIC QUESTION DATA
-// ======================================
-
 function getQuestionData(question) {
     return {
         maskedWord: question.maskedWord,
@@ -110,10 +98,7 @@ function getQuestionData(question) {
     };
 }
 
-// ======================================
 // GAME START API
-// ======================================
-
 router.post("/start", requireLogin, async (req, res) => {
 
     try {
@@ -183,10 +168,7 @@ router.post("/start", requireLogin, async (req, res) => {
 
 });
 
-// ======================================
 // GAME ANSWER API
-// ======================================
-
 router.post("/answer", requireLogin, async (req, res) => {
 
     try {
@@ -254,8 +236,6 @@ router.post("/answer", requireLogin, async (req, res) => {
                 message: "This stage has already been scored."
             });
         }
-
-        // Generate the next question before awarding points
         let nextQuestion = null;
 
         if (stage < 3) {
@@ -336,10 +316,7 @@ router.post("/answer", requireLogin, async (req, res) => {
 
 });
 
-// ======================================
 // LEADERBOARD API
-// ======================================
-
 router.get("/leaderboard", async (req, res) => {
 
     try {
@@ -372,8 +349,5 @@ router.get("/leaderboard", async (req, res) => {
 
 });
 
-// ======================================
 // EXPORT ROUTER
-// ======================================
-
 module.exports = router;

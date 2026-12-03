@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leaving PICOLA?</title>
+
+    <link rel="stylesheet" href="/css/common.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Fredoka', sans-serif;
+            background:
+                linear-gradient(rgba(10, 45, 30, 0.75),
+                rgba(10, 45, 30, 0.85)),
+                url('/images/picola-background.png') center/cover;
+        }
+
+        .confirm-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 40px 30px;
+            text-align: center;
+            background: rgba(255,255,255,0.96);
+            border: 5px solid white;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .home-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #245b43;
+            font-size: 32px;
+            margin: 10px 0;
+        }
+
+        .description {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .notice {
+            background: #fff2d5;
+            color: #87591c;
+            padding: 13px;
+            border-radius: 14px;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.2s;
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ffb347, #ff8534);
+            color: white;
+        }
+
+        .no-btn {
+            background: #e5f3e9;
+            color: #245b43;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="confirm-card">
+
+        <div class="home-icon">🏠</div>
+
+        <h1>Leaving PICOLA?</h1>
+
+        <p class="description">
+            Are you sure you want to return to the Dashboard?
+        </p>
+
+        <div class="notice">
+            🎮 Your current game progress will be paused.
+        </div>
+
+        <button class="confirm-btn yes-btn" id="yes-btn">
+            🏠 Yes, Go to Dashboard
+        </button>
+
+        <button class="confirm-btn no-btn" id="no-btn">
+            🎮 No, Continue Playing
+        </button>
+
+    </div>
+
+    <script>
+        document.getElementById("yes-btn")
+            .addEventListener("click", () => {
+
+                sessionStorage.removeItem("autoResumeGame");
+
+                window.location.href = "/dashboard.html";
+            });
+
+        document.getElementById("no-btn")
+            .addEventListener("click", () => {
+
+                window.location.href = "/index.html";
+            });
+    </script>
+
+</body>
+</html>

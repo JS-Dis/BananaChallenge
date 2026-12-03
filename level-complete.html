@@ -37,6 +37,11 @@
                 ⭐ 🌟 ⭐
             </div>
 
+            <div class="level-score">
+    <p>Your Level Score</p>
+    <h2 id="level-score">0 Points</h2>
+</div>
+
             <div class="level-progress">
                 <span class="progress-dot active"></span>
                 <span class="progress-dot active"></span>
@@ -59,7 +64,12 @@
     <script>
         const completedLevel = sessionStorage.getItem("completedLevel");
         const nextLevel = sessionStorage.getItem("nextLevel");
+        const levelScore = Number(
+    sessionStorage.getItem("completedLevelScore") || 0
+);
 
+document.getElementById("level-score").textContent =
+    levelScore + " Points";
         document.getElementById("complete-title").textContent =
             completedLevel + " Level Completed! 🎉";
 
